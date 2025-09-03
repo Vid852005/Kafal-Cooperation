@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block title %}Services - Kafal Cooperative Society{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold mb-3">Our Services</h1>
+        <p class="lead text-muted">Comprehensive financial solutions tailored to your needs</p>
+    </div>
+
+    <div class="row g-4">
+        <!-- Savings Account -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="mb-4">
+                        <i class="fas fa-piggy-bank text-primary" style="font-size: 4rem;"></i>
+                    </div>
+                    <h4 class="card-title mb-3">Savings Account</h4>
+                    <p class="card-text">Secure your money with competitive interest rates and easy access to your funds.</p>
+                    <ul class="list-unstyled text-start">
+                        <li><i class="fas fa-check text-success me-2"></i>Minimum balance: ₹500</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Interest rate: 6% per annum</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Free monthly statements</li>
+                    </ul>
+                    <div class="mt-4">
+                        <a href="{% if current_user.is_authenticated and current_user.role == 'member' and current_user.membership_status == 'active' %}{{ url_for('apply_service', service_type='savings') }}{% else %}{{ url_for('member_login') }}{% endif %}" class="btn btn-primary w-100">
+                            <i class="fas fa-file-alt me-2"></i>Apply Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fixed Deposits -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="mb-4">
+                        <i class="fas fa-certificate text-primary" style="font-size: 4rem;"></i>
+                    </div>
+                    <h4 class="card-title mb-3">Fixed Deposits</h4>
+                    <p class="card-text">Lock in higher interest rates with our flexible fixed deposit schemes.</p>
+                    <ul class="list-unstyled text-start">
+                        <li><i class="fas fa-check text-success me-2"></i>Tenure: 6 months to 5 years</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Interest rate: 7-9% per annum</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Premature withdrawal allowed</li>
+                    </ul>
+                    <div class="mt-4">
+                        <a href="{% if current_user.is_authenticated and current_user.role == 'member' and current_user.membership_status == 'active' %}{{ url_for('apply_service', service_type='fixed_deposit') }}{% else %}{{ url_for('member_login') }}{% endif %}" class="btn btn-primary w-100">
+                            <i class="fas fa-file-alt me-2"></i>Apply Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Personal Loans -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="mb-4">
+                        <i class="fas fa-hand-holding-usd text-primary" style="font-size: 4rem;"></i>
+                    </div>
+                    <h4 class="card-title mb-3">Personal Loans</h4>
+                    <p class="card-text">Quick and hassle-free personal loans for your immediate financial needs.</p>
+                    <ul class="list-unstyled text-start">
+                        <li><i class="fas fa-check text-success me-2"></i>Loan amount: Up to ₹5,00,000</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Interest rate: 12-16% per annum</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Tenure: Up to 5 years</li>
+                    </ul>
+                    <div class="mt-4">
+                        <a href="{% if current_user.is_authenticated and current_user.role == 'member' and current_user.membership_status == 'active' %}{{ url_for('apply_service', service_type='loan') }}{% else %}{{ url_for('member_login') }}{% endif %}" class="btn btn-primary w-100">
+                            <i class="fas fa-file-alt me-2"></i>Apply Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Business Loans -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="mb-4">
+                        <i class="fas fa-briefcase text-primary" style="font-size: 4rem;"></i>
+                    </div>
+                    <h4 class="card-title mb-3">Business Loans</h4>
+                    <p class="card-text">Grow your business with our competitive business loan offerings.</p>
+                    <ul class="list-unstyled text-start">
+                        <li><i class="fas fa-check text-success me-2"></i>Loan amount: Up to ₹10,00,000</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Interest rate: 14-18% per annum</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Flexible repayment options</li>
+                    </ul>
+                    <div class="mt-4">
+                        <a href="{% if current_user.is_authenticated and current_user.role == 'member' and current_user.membership_status == 'active' %}{{ url_for('apply_service', service_type='loan') }}{% else %}{{ url_for('member_login') }}{% endif %}" class="btn btn-primary w-100">
+                            <i class="fas fa-file-alt me-2"></i>Apply Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Fund -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="mb-4">
+                        <i class="fas fa-life-ring text-primary" style="font-size: 4rem;"></i>
+                    </div>
+                    <h4 class="card-title mb-3">Emergency Fund</h4>
+                    <p class="card-text">Access to emergency financial assistance during unexpected situations.</p>
+                    <ul class="list-unstyled text-start">
+                        <li><i class="fas fa-check text-success me-2"></i>Quick approval process</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Low interest rates</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Minimal documentation</li>
+                    </ul>
+                    <div class="mt-4">
+                        <a href="{% if current_user.is_authenticated and current_user.role == 'member' and current_user.membership_status == 'active' %}{{ url_for('apply_service', service_type='emergency_fund') }}{% else %}{{ url_for('member_login') }}{% endif %}" class="btn btn-primary w-100">
+                            <i class="fas fa-file-alt me-2"></i>Apply Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stock Investment -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="mb-4">
+                        <i class="fas fa-chart-bar text-primary" style="font-size: 4rem;"></i>
+                    </div>
+                    <h4 class="card-title mb-3">Stock Investment</h4>
+                    <p class="card-text">Invest in our cooperative society shares and earn dividends on your investment.</p>
+                    <ul class="list-unstyled text-start">
+                        <li><i class="fas fa-check text-success me-2"></i>Minimum investment: ₹1,000</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Annual dividends: 8-12%</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Voting rights included</li>
+                    </ul>
+                    <div class="mt-4">
+                        <a href="{% if current_user.is_authenticated and current_user.role == 'member' and current_user.membership_status == 'active' %}{{ url_for('apply_service', service_type='stock') }}{% else %}{{ url_for('member_login') }}{% endif %}" class="btn btn-primary w-100">
+                            <i class="fas fa-file-alt me-2"></i>Apply Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Financial Advisory -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="mb-4">
+                        <i class="fas fa-chart-line text-primary" style="font-size: 4rem;"></i>
+                    </div>
+                    <h4 class="card-title mb-3">Financial Advisory</h4>
+                    <p class="card-text">Expert financial advice to help you make informed investment decisions.</p>
+                    <ul class="list-unstyled text-start">
+                        <li><i class="fas fa-check text-success me-2"></i>Investment planning</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Tax planning assistance</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Retirement planning</li>
+                    </ul>
+                    <div class="mt-4">
+                        <a href="{% if current_user.is_authenticated and current_user.role == 'member' and current_user.membership_status == 'active' %}{{ url_for('apply_service', service_type='financial_advisory') }}{% else %}{{ url_for('member_login') }}{% endif %}" class="btn btn-primary w-100">
+                            <i class="fas fa-file-alt me-2"></i>Apply Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="text-center mt-5">
+        <div class="card bg-primary text-white">
+            <div class="card-body py-5">
+                <h3 class="mb-3">Ready to Get Started?</h3>
+                <p class="lead mb-4">Join Kafal Cooperative Society today and take advantage of our comprehensive financial services.</p>
+                <a href="{{ url_for('member_register') }}" class="btn btn-light btn-lg">
+                    <i class="fas fa-user-plus me-2"></i>Become a Member
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

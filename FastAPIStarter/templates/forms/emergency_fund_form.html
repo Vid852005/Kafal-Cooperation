@@ -1,0 +1,96 @@
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label for="amount" class="form-label">Required Amount (₹) *</label>
+        <input type="number" class="form-control" id="amount" name="amount" min="1000" max="100000" required>
+        <div class="form-text">Minimum: ₹1,000 | Maximum: ₹1,00,000</div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label for="urgencyLevel" class="form-label">Urgency Level *</label>
+        <select class="form-select" id="urgencyLevel" name="urgencyLevel" required>
+            <option value="">Select Urgency</option>
+            <option value="immediate">Immediate (Within 24 hours)</option>
+            <option value="urgent">Urgent (Within 3 days)</option>
+            <option value="normal">Normal (Within 1 week)</option>
+        </select>
+    </div>
+</div>
+
+<div class="mb-3">
+    <label for="purpose" class="form-label">Emergency Purpose *</label>
+    <select class="form-select" id="purpose" name="purpose" required>
+        <option value="">Select Emergency Type</option>
+        <option value="medical">Medical Emergency</option>
+        <option value="job_loss">Job Loss</option>
+        <option value="family_crisis">Family Crisis</option>
+        <option value="business_emergency">Business Emergency</option>
+        <option value="natural_disaster">Natural Disaster</option>
+        <option value="education">Educational Emergency</option>
+        <option value="other">Other</option>
+    </select>
+</div>
+
+<div class="mb-3">
+    <label for="description" class="form-label">Emergency Description *</label>
+    <textarea class="form-control" id="description" name="description" rows="4" maxlength="500" required placeholder="Please describe your emergency situation in detail"></textarea>
+    <div class="form-text">Maximum 500 characters - Please provide details to help us process your request faster</div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label for="tenure" class="form-label">Preferred Repayment Period *</label>
+        <select class="form-select" id="tenure" name="tenure" required>
+            <option value="">Select Repayment Period</option>
+            <option value="3">3 Months</option>
+            <option value="6">6 Months</option>
+            <option value="12">12 Months</option>
+            <option value="18">18 Months</option>
+            <option value="24">24 Months</option>
+        </select>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label for="guarantorAvailable" class="form-label">Guarantor Available? *</label>
+        <select class="form-select" id="guarantorAvailable" name="guarantorAvailable" required>
+            <option value="">Select Option</option>
+            <option value="yes">Yes, I have a guarantor</option>
+            <option value="no">No guarantor available</option>
+        </select>
+    </div>
+</div>
+
+<div class="card bg-light mb-4">
+    <div class="card-body">
+        <h6 class="card-title">
+            <i class="fas fa-life-ring me-2"></i>Emergency Fund Details
+        </h6>
+        <div class="row text-center">
+            <div class="col-md-3">
+                <strong>Interest Rate</strong>
+                <p class="mb-0 text-primary">10-12%</p>
+            </div>
+            <div class="col-md-3">
+                <strong>Processing Time</strong>
+                <p class="mb-0 text-info">24-72 hours</p>
+            </div>
+            <div class="col-md-3">
+                <strong>Documentation</strong>
+                <p class="mb-0 text-warning">Minimal</p>
+            </div>
+            <div class="col-md-3">
+                <strong>Processing Fee</strong>
+                <p class="mb-0 text-success">0.5% of amount</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-danger mb-4">
+    <div class="card-body">
+        <h6 class="card-title text-danger">
+            <i class="fas fa-exclamation-circle me-2"></i>Important Note
+        </h6>
+        <p class="mb-0 small">
+            Emergency fund applications are processed on priority basis. Please ensure all information is accurate 
+            as verification will be done immediately. False or misleading information may result in rejection.
+        </p>
+    </div>
+</div>

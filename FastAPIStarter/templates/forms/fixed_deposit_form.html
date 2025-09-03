@@ -1,0 +1,155 @@
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label for="amount" class="form-label">Deposit Amount (₹) *</label>
+        <input type="number" class="form-control" id="amount" name="amount" min="5000" max="1000000" required>
+        <div class="form-text">Minimum: ₹5,000 | Maximum: ₹10,00,000</div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label for="tenure" class="form-label">Fixed Deposit Tenure *</label>
+        <select class="form-select" id="tenure" name="tenure" required>
+            <option value="">Select Tenure</option>
+            <option value="6">6 Months (7% interest)</option>
+            <option value="12">12 Months (7.5% interest)</option>
+            <option value="24">24 Months (8% interest)</option>
+            <option value="36">36 Months (8.5% interest)</option>
+            <option value="60">60 Months (9% interest)</option>
+        </select>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label for="maturityOption" class="form-label">Maturity Option *</label>
+        <select class="form-select" id="maturityOption" name="maturityOption" required>
+            <option value="">Select Maturity Option</option>
+            <option value="cumulative">Cumulative (Interest paid at maturity)</option>
+            <option value="monthly">Monthly Interest Payout</option>
+            <option value="quarterly">Quarterly Interest Payout</option>
+            <option value="yearly">Yearly Interest Payout</option>
+        </select>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label for="nomineeType" class="form-label">Nominee Type *</label>
+        <select class="form-select" id="nomineeType" name="nomineeType" required>
+            <option value="">Select Nominee Type</option>
+            <option value="individual">Individual</option>
+            <option value="joint">Joint Holders</option>
+        </select>
+    </div>
+</div>
+
+<div class="mb-3">
+    <label for="nomineeName" class="form-label">Nominee Name *</label>
+    <input type="text" class="form-control" id="nomineeName" name="nomineeName" required maxlength="100">
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label for="nomineeRelation" class="form-label">Relationship with Nominee *</label>
+        <select class="form-select" id="nomineeRelation" name="nomineeRelation" required>
+            <option value="">Select Relationship</option>
+            <option value="spouse">Spouse</option>
+            <option value="son">Son</option>
+            <option value="daughter">Daughter</option>
+            <option value="father">Father</option>
+            <option value="mother">Mother</option>
+            <option value="brother">Brother</option>
+            <option value="sister">Sister</option>
+            <option value="other">Other</option>
+        </select>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label for="nomineeAge" class="form-label">Nominee Age *</label>
+        <input type="number" class="form-control" id="nomineeAge" name="nomineeAge" min="1" max="120" required>
+    </div>
+</div>
+
+<div class="mb-3">
+    <label for="specialInstructions" class="form-label">Special Instructions (Optional)</label>
+    <textarea class="form-control" id="specialInstructions" name="specialInstructions" rows="3" maxlength="300" placeholder="Any special instructions for your fixed deposit"></textarea>
+    <div class="form-text">Maximum 300 characters</div>
+</div>
+
+<div class="card bg-light mb-4">
+    <div class="card-body">
+        <h6 class="card-title">
+            <i class="fas fa-calculator me-2"></i>Fixed Deposit Calculator
+        </h6>
+        <div class="row text-center">
+            <div class="col-md-3">
+                <strong>Principal</strong>
+                <p class="mb-0 text-primary" id="principalAmount">₹0</p>
+            </div>
+            <div class="col-md-3">
+                <strong>Interest Rate</strong>
+                <p class="mb-0 text-info" id="interestRate">-%</p>
+            </div>
+            <div class="col-md-3">
+                <strong>Interest Earned</strong>
+                <p class="mb-0 text-warning" id="interestEarned">₹0</p>
+            </div>
+            <div class="col-md-3">
+                <strong>Maturity Amount</strong>
+                <p class="mb-0 text-success" id="maturityAmount">₹0</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-warning mb-4">
+    <div class="card-body">
+        <h6 class="card-title text-warning">
+            <i class="fas fa-exclamation-triangle me-2"></i>Terms & Conditions
+        </h6>
+        <ul class="list-unstyled mb-0 small">
+            <li><i class="fas fa-check text-success me-2"></i>Premature withdrawal allowed with penalty (1% reduction in interest)</li>
+            <li><i class="fas fa-check text-success me-2"></i>Automatic renewal option available</li>
+            <li><i class="fas fa-check text-success me-2"></i>Interest rates are subject to change based on market conditions</li>
+            <li><i class="fas fa-check text-success me-2"></i>TDS applicable as per Income Tax rules</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const amountInput = document.getElementById('amount');
+    const tenureSelect = document.getElementById('tenure');
+    const principalElement = document.getElementById('principalAmount');
+    const rateElement = document.getElementById('interestRate');
+    const interestElement = document.getElementById('interestEarned');
+    const maturityElement = document.getElementById('maturityAmount');
+
+    const interestRates = {
+        '6': 7.0,
+        '12': 7.5,
+        '24': 8.0,
+        '36': 8.5,
+        '60': 9.0
+    };
+
+    function calculateMaturity() {
+        const principal = parseFloat(amountInput.value) || 0;
+        const tenure = tenureSelect.value;
+        
+        if (principal > 0 && tenure && interestRates[tenure]) {
+            const rate = interestRates[tenure];
+            const months = parseInt(tenure);
+            const interest = (principal * rate * months) / (12 * 100);
+            const maturity = principal + interest;
+            
+            principalElement.textContent = '₹' + principal.toLocaleString();
+            rateElement.textContent = rate + '%';
+            interestElement.textContent = '₹' + interest.toLocaleString();
+            maturityElement.textContent = '₹' + maturity.toLocaleString();
+        } else {
+            principalElement.textContent = '₹0';
+            rateElement.textContent = '-%';
+            interestElement.textContent = '₹0';
+            maturityElement.textContent = '₹0';
+        }
+    }
+
+    amountInput.addEventListener('input', calculateMaturity);
+    tenureSelect.addEventListener('change', calculateMaturity);
+});
+</script>

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login - Kafal Cooperative Society{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <img src="{{ url_for('static', filename='images/kafal_logo.png') }}" alt="Kafal Logo" height="80" class="mb-3">
+                        <h2 class="mb-1">Admin Login</h2>
+                        <p class="text-muted">Administrative Access</p>
+                    </div>
+
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Admin Email</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-envelope"></i>
+                                </span>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-lock"></i>
+                                </span>
+                                <input type="password" class="form-control" id="password" name="password" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 mb-3">
+                            <i class="fas fa-sign-in-alt me-2"></i>Admin Login
+                        </button>
+                    </form>
+
+                    <div class="text-center">
+                        <p class="mb-2">Default Super Admin:</p>
+                        <small class="text-muted">
+                            Email: president@gmail.com<br>
+                            Password: president123
+                        </small>
+                    </div>
+
+                    <hr>
+
+                    <div class="text-center">
+                        <p class="mb-0">Need admin access?</p>
+                        <a href="{{ url_for('admin_register') }}" class="text-decoration-none">
+                            <i class="fas fa-user-plus me-1"></i>Request Admin Access
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

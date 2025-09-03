@@ -1,0 +1,119 @@
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label for="amount" class="form-label">Investment Amount (₹) *</label>
+        <input type="number" class="form-control" id="amount" name="amount" min="1000" max="500000" required>
+        <div class="form-text">Minimum: ₹1,000 | Maximum: ₹5,00,000</div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label for="shares" class="form-label">Number of Shares *</label>
+        <input type="number" class="form-control" id="shares" name="shares" min="1" readonly>
+        <div class="form-text">Share price: ₹100 per share</div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label for="investmentType" class="form-label">Investment Type *</label>
+        <select class="form-select" id="investmentType" name="investmentType" required>
+            <option value="">Select Investment Type</option>
+            <option value="equity">Equity Shares</option>
+            <option value="preference">Preference Shares</option>
+        </select>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label for="paymentMethod" class="form-label">Preferred Payment Method *</label>
+        <select class="form-select" id="paymentMethod" name="paymentMethod" required>
+            <option value="">Select Payment Method</option>
+            <option value="online">Online Payment</option>
+            <option value="bank_transfer">Bank Transfer</option>
+            <option value="cheque">Cheque</option>
+            <option value="cash">Cash</option>
+        </select>
+    </div>
+</div>
+
+<div class="mb-3">
+    <label for="purpose" class="form-label">Purpose of Investment *</label>
+    <select class="form-select" id="purpose" name="purpose" required>
+        <option value="">Select Purpose</option>
+        <option value="long_term_growth">Long-term Growth</option>
+        <option value="dividend_income">Dividend Income</option>
+        <option value="capital_appreciation">Capital Appreciation</option>
+        <option value="retirement_planning">Retirement Planning</option>
+        <option value="wealth_creation">Wealth Creation</option>
+        <option value="other">Other</option>
+    </select>
+</div>
+
+<div class="mb-3">
+    <label for="investmentGoals" class="form-label">Investment Goals (Optional)</label>
+    <textarea class="form-control" id="investmentGoals" name="investmentGoals" rows="3" maxlength="500" placeholder="Describe your investment goals and expectations"></textarea>
+    <div class="form-text">Maximum 500 characters</div>
+</div>
+
+<div class="card bg-light mb-4">
+    <div class="card-body">
+        <h6 class="card-title">
+            <i class="fas fa-chart-bar me-2"></i>Investment Summary
+        </h6>
+        <div class="row text-center">
+            <div class="col-md-3">
+                <strong>Share Price</strong>
+                <p class="mb-0 text-primary">₹100 per share</p>
+            </div>
+            <div class="col-md-3">
+                <strong>Processing Fee</strong>
+                <p class="mb-0 text-info">₹50 flat</p>
+            </div>
+            <div class="col-md-3">
+                <strong>Expected Dividend</strong>
+                <p class="mb-0 text-warning">8-12% annually</p>
+            </div>
+            <div class="col-md-3">
+                <strong>Total Investment</strong>
+                <p class="mb-0 text-success" id="totalInvestment">₹0</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-info mb-4">
+    <div class="card-body">
+        <h6 class="card-title text-info">
+            <i class="fas fa-info-circle me-2"></i>Important Information
+        </h6>
+        <ul class="list-unstyled mb-0">
+            <li><i class="fas fa-check text-success me-2"></i>Dividends are subject to the society's annual performance</li>
+            <li><i class="fas fa-check text-success me-2"></i>Share certificates will be issued after payment confirmation</li>
+            <li><i class="fas fa-check text-success me-2"></i>Minimum holding period: 12 months</li>
+            <li><i class="fas fa-check text-success me-2"></i>Voting rights apply as per share holding</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const amountInput = document.getElementById('amount');
+    const sharesInput = document.getElementById('shares');
+    const totalInvestmentElement = document.getElementById('totalInvestment');
+    
+    const sharePrice = 100;
+    const processingFee = 50;
+
+    function calculateShares() {
+        const amount = parseFloat(amountInput.value) || 0;
+        if (amount >= 1000) {
+            const shares = Math.floor(amount / sharePrice);
+            const totalCost = (shares * sharePrice) + processingFee;
+            
+            sharesInput.value = shares;
+            totalInvestmentElement.textContent = '₹' + totalCost.toLocaleString();
+        } else {
+            sharesInput.value = '';
+            totalInvestmentElement.textContent = '₹0';
+        }
+    }
+
+    amountInput.addEventListener('input', calculateShares);
+});
+</script>

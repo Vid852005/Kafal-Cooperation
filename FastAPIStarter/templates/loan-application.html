@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+
+{% block title %}Loan Application - Kafal Cooperative Society{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <div class="card">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <img src="{{ url_for('static', filename='images/kafal_logo.png') }}" alt="Kafal Logo" height="80" class="mb-3">
+                        <h2 class="mb-1">Loan Application</h2>
+                        <p class="text-muted">Apply for a loan from Kafal Cooperative Society</p>
+                    </div>
+
+                    <form method="POST">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="loanType" class="form-label">Loan Type *</label>
+                                <select class="form-select" id="loanType" name="loanType" required>
+                                    <option value="">Select Loan Type</option>
+                                    <option value="personal">Personal Loan</option>
+                                    <option value="business">Business Loan</option>
+                                    <option value="agriculture">Agriculture Loan</option>
+                                    <option value="education">Education Loan</option>
+                                    <option value="home">Home Improvement Loan</option>
+                                    <option value="emergency">Emergency Loan</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="loanAmount" class="form-label">Loan Amount (₹) *</label>
+                                <input type="number" class="form-control" id="loanAmount" name="loanAmount" min="1000" max="1000000" required>
+                                <div class="form-text">Minimum: ₹1,000 | Maximum: ₹10,00,000</div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="tenure" class="form-label">Repayment Period (Months) *</label>
+                                <select class="form-select" id="tenure" name="tenure" required>
+                                    <option value="">Select Tenure</option>
+                                    <option value="6">6 Months</option>
+                                    <option value="12">12 Months</option>
+                                    <option value="18">18 Months</option>
+                                    <option value="24">24 Months</option>
+                                    <option value="36">36 Months</option>
+                                    <option value="48">48 Months</option>
+                                    <option value="60">60 Months</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="purpose" class="form-label">Purpose of Loan *</label>
+                                <input type="text" class="form-control" id="purpose" name="purpose" maxlength="200" required placeholder="Brief description of loan purpose">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <h5 class="mb-3">
+                                <i class="fas fa-users me-2"></i>Guarantor Information
+                            </h5>
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <h6 class="text-muted">Primary Guarantor *</h6>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="guarantor1Name" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="guarantor1Name" name="guarantor1Name" required>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="guarantor1Phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="guarantor1Phone" name="guarantor1Phone" required>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="guarantor1Relationship" class="form-label">Relationship</label>
+                                    <select class="form-select" id="guarantor1Relationship" name="guarantor1Relationship" required>
+                                        <option value="">Select Relationship</option>
+                                        <option value="spouse">Spouse</option>
+                                        <option value="parent">Parent</option>
+                                        <option value="sibling">Sibling</option>
+                                        <option value="friend">Friend</option>
+                                        <option value="colleague">Colleague</option>
+                                        <option value="relative">Relative</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <h6 class="text-muted">Secondary Guarantor (Optional)</h6>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="guarantor2Name" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="guarantor2Name" name="guarantor2Name">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="guarantor2Phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="guarantor2Phone" name="guarantor2Phone">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="guarantor2Relationship" class="form-label">Relationship</label>
+                                    <select class="form-select" id="guarantor2Relationship" name="guarantor2Relationship">
+                                        <option value="">Select Relationship</option>
+                                        <option value="spouse">Spouse</option>
+                                        <option value="parent">Parent</option>
+                                        <option value="sibling">Sibling</option>
+                                        <option value="friend">Friend</option>
+                                        <option value="colleague">Colleague</option>
+                                        <option value="relative">Relative</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card bg-light mb-4">
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    <i class="fas fa-calculator me-2"></i>Loan Calculation Summary
+                                </h6>
+                                <div class="row text-center">
+                                    <div class="col-md-3">
+                                        <strong>Interest Rate</strong>
+                                        <p class="mb-0 text-primary">16% per annum</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <strong>Processing Fee</strong>
+                                        <p class="mb-0 text-info">1% of loan amount</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <strong>EMI</strong>
+                                        <p class="mb-0 text-warning" id="emiAmount">-</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <strong>Total Payable</strong>
+                                        <p class="mb-0 text-danger" id="totalAmount">-</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="agreement" required>
+                                <label class="form-check-label" for="agreement">
+                                    I hereby declare that the information provided is true and accurate. I understand the terms and conditions of the loan and agree to repay the amount as per the scheduled EMI.
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-3">
+                            <button type="submit" class="btn btn-primary flex-grow-1">
+                                <i class="fas fa-paper-plane me-2"></i>Submit Application
+                            </button>
+                            <a href="{{ url_for('member_dashboard') }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const loanAmountInput = document.getElementById('loanAmount');
+    const tenureSelect = document.getElementById('tenure');
+    const emiAmountElement = document.getElementById('emiAmount');
+    const totalAmountElement = document.getElementById('totalAmount');
+
+    function calculateEMI() {
+        const principal = parseFloat(loanAmountInput.value) || 0;
+        const tenure = parseInt(tenureSelect.value) || 0;
+        const annualRate = 16; // 16% per annum
+        const monthlyRate = annualRate / (12 * 100);
+
+        if (principal > 0 && tenure > 0) {
+            let emi;
+            if (monthlyRate > 0) {
+                emi = (principal * monthlyRate * Math.pow(1 + monthlyRate, tenure)) / 
+                      (Math.pow(1 + monthlyRate, tenure) - 1);
+            } else {
+                emi = principal / tenure;
+            }
+            
+            const totalPayable = emi * tenure;
+            
+            emiAmountElement.textContent = '₹' + emi.toFixed(2);
+            totalAmountElement.textContent = '₹' + totalPayable.toFixed(2);
+        } else {
+            emiAmountElement.textContent = '-';
+            totalAmountElement.textContent = '-';
+        }
+    }
+
+    loanAmountInput.addEventListener('input', calculateEMI);
+    tenureSelect.addEventListener('change', calculateEMI);
+});
+</script>
+{% endblock %}

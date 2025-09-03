@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}Events - Kafal Cooperative Society{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold mb-3">Events & News</h1>
+        <p class="lead text-muted">Stay updated with our latest events and community activities</p>
+    </div>
+
+    <div class="row g-4">
+        <!-- Upcoming Events -->
+        <div class="col-lg-8">
+            <h3 class="mb-4">
+                <i class="fas fa-calendar-alt text-primary me-2"></i>Upcoming Events
+            </h3>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h5 class="card-title">Annual General Meeting 2024</h5>
+                            <p class="text-muted mb-2">
+                                <i class="fas fa-calendar me-2"></i>December 15, 2024
+                                <i class="fas fa-clock ms-3 me-2"></i>10:00 AM - 2:00 PM
+                            </p>
+                            <p class="text-muted">
+                                <i class="fas fa-map-marker-alt me-2"></i>Community Hall, Kafal Village
+                            </p>
+                        </div>
+                        <span class="badge bg-primary">Upcoming</span>
+                    </div>
+                    <p class="card-text">Join us for our annual general meeting where we'll discuss the society's progress, financial reports, and future plans. All members are encouraged to attend.</p>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h5 class="card-title">Financial Literacy Workshop</h5>
+                            <p class="text-muted mb-2">
+                                <i class="fas fa-calendar me-2"></i>December 22, 2024
+                                <i class="fas fa-clock ms-3 me-2"></i>2:00 PM - 5:00 PM
+                            </p>
+                            <p class="text-muted">
+                                <i class="fas fa-map-marker-alt me-2"></i>Society Office
+                            </p>
+                        </div>
+                        <span class="badge bg-success">Free</span>
+                    </div>
+                    <p class="card-text">Learn about personal finance management, investment basics, and how to make the most of your cooperative membership benefits.</p>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h5 class="card-title">New Year Celebration</h5>
+                            <p class="text-muted mb-2">
+                                <i class="fas fa-calendar me-2"></i>December 31, 2024
+                                <i class="fas fa-clock ms-3 me-2"></i>6:00 PM - 10:00 PM
+                            </p>
+                            <p class="text-muted">
+                                <i class="fas fa-map-marker-alt me-2"></i>Community Center
+                            </p>
+                        </div>
+                        <span class="badge bg-warning">Members Only</span>
+                    </div>
+                    <p class="card-text">Ring in the new year with fellow cooperative members. Enjoy dinner, cultural programs, and networking opportunities.</p>
+                </div>
+            </div>
+
+            <h3 class="mb-4 mt-5">
+                <i class="fas fa-history text-primary me-2"></i>Recent Events
+            </h3>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h5 class="card-title">Diwali Celebration 2024</h5>
+                            <p class="text-muted mb-2">
+                                <i class="fas fa-calendar me-2"></i>October 31, 2024
+                                <i class="fas fa-clock ms-3 me-2"></i>7:00 PM - 10:00 PM
+                            </p>
+                        </div>
+                        <span class="badge bg-secondary">Completed</span>
+                    </div>
+                    <p class="card-text">A wonderful evening celebrating Diwali with our cooperative family. Over 200 members participated in the festivities.</p>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h5 class="card-title">Loan Distribution Ceremony</h5>
+                            <p class="text-muted mb-2">
+                                <i class="fas fa-calendar me-2"></i>September 15, 2024
+                                <i class="fas fa-clock ms-3 me-2"></i>11:00 AM - 1:00 PM
+                            </p>
+                        </div>
+                        <span class="badge bg-secondary">Completed</span>
+                    </div>
+                    <p class="card-text">Successfully distributed loans worth ₹15,00,000 to 30 members for various business and personal needs.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-bullhorn me-2"></i>Quick Announcements
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <h6 class="fw-bold">Holiday Notice</h6>
+                        <p class="small text-muted mb-2">December 23, 2024</p>
+                        <p class="small">The society office will remain closed on December 25th and 26th for Christmas holidays.</p>
+                    </div>
+                    <hr>
+                    <div class="mb-3">
+                        <h6 class="fw-bold">Interest Rate Update</h6>
+                        <p class="small text-muted mb-2">December 1, 2024</p>
+                        <p class="small">Fixed deposit rates have been revised to 8.5% per annum for deposits above ₹1,00,000.</p>
+                    </div>
+                    <hr>
+                    <div>
+                        <h6 class="fw-bold">Member Achievement</h6>
+                        <p class="small text-muted mb-2">November 28, 2024</p>
+                        <p class="small">Congratulations to Mr. Ram Prasad for successfully expanding his business with our business loan!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-camera me-2"></i>Photo Gallery
+                    </h5>
+                </div>
+                <div class="card-body text-center">
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <div class="bg-light rounded p-4">
+                                <i class="fas fa-image text-muted" style="font-size: 2rem;"></i>
+                                <p class="small mt-2 mb-0">AGM 2023</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="bg-light rounded p-4">
+                                <i class="fas fa-image text-muted" style="font-size: 2rem;"></i>
+                                <p class="small mt-2 mb-0">Diwali 2024</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="bg-light rounded p-4">
+                                <i class="fas fa-image text-muted" style="font-size: 2rem;"></i>
+                                <p class="small mt-2 mb-0">Workshop</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="bg-light rounded p-4">
+                                <i class="fas fa-image text-muted" style="font-size: 2rem;"></i>
+                                <p class="small mt-2 mb-0">Awards</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">
+                        <i class="fas fa-envelope me-2"></i>Newsletter
+                    </h5>
+                    <p class="card-text">Stay updated with our monthly newsletter featuring member stories, financial tips, and society updates.</p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-download me-2"></i>Download Latest Issue
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

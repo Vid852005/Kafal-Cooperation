@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}{{ service_name }} Application - Kafal Cooperative Society{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <div class="card">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <img src="{{ url_for('static', filename='images/kafal_logo.png') }}" alt="Kafal Logo" height="80" class="mb-3">
+                        <h2 class="mb-1">{{ service_name }} Application</h2>
+                        <p class="text-muted">Apply for {{ service_name }} from Kafal Cooperative Society</p>
+                    </div>
+
+                    <form method="POST" id="serviceApplicationForm">
+                        {% if service_type == 'loan' %}
+                            {% include 'forms/loan_form.html' %}
+                        {% elif service_type == 'stock' %}
+                            {% include 'forms/stock_form.html' %}
+                        {% elif service_type == 'fixed_deposit' %}
+                            {% include 'forms/fixed_deposit_form.html' %}
+                        {% elif service_type == 'savings' %}
+                            {% include 'forms/savings_form.html' %}
+                        {% elif service_type == 'emergency_fund' %}
+                            {% include 'forms/emergency_fund_form.html' %}
+                        {% elif service_type == 'financial_advisory' %}
+                            {% include 'forms/financial_advisory_form.html' %}
+                        {% endif %}
+
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="agreement" required>
+                                <label class="form-check-label" for="agreement">
+                                    I hereby declare that the information provided is true and accurate. I understand the terms and conditions of this service and agree to comply with all requirements.
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-3">
+                            <button type="submit" class="btn btn-primary flex-grow-1">
+                                <i class="fas fa-paper-plane me-2"></i>Submit Application
+                            </button>
+                            <a href="{{ url_for('services') }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Services
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add any common JavaScript for service applications
+    const form = document.getElementById('serviceApplicationForm');
+    
+    form.addEventListener('submit', function(e) {
+        // Add form validation or other logic here if needed
+    });
+});
+</script>
+{% endblock %}

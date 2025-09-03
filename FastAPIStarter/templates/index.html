@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Kafal Cooperative Society{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Welcome to Kafal Cooperative Society</h1>
+                <p class="lead mb-4">Building stronger communities through financial cooperation and mutual support. Join us in creating a better future together.</p>
+                <div class="d-flex gap-3">
+                    <a href="{{ url_for('member_register') }}" class="btn btn-light btn-lg">
+                        <i class="fas fa-user-plus me-2"></i>Become a Member
+                    </a>
+                    <a href="{{ url_for('about') }}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-info-circle me-2"></i>Learn More
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="text-center">
+                    <img src="{{ url_for('static', filename='images/kafal_logo.png') }}" alt="Kafal Cooperative Society" class="img-fluid" style="max-height: 300px; opacity: 0.9;">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="display-5 fw-bold mb-3">Our Services</h2>
+                <p class="lead text-muted">Comprehensive financial services designed to support your goals</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <i class="fas fa-piggy-bank text-primary" style="font-size: 3rem;"></i>
+                        </div>
+                        <h5 class="card-title">Savings & Deposits</h5>
+                        <p class="card-text">Secure your future with our competitive savings plans and flexible deposit options.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <i class="fas fa-hand-holding-usd text-primary" style="font-size: 3rem;"></i>
+                        </div>
+                        <h5 class="card-title">Loans & Credit</h5>
+                        <p class="card-text">Access affordable loans with flexible terms to meet your personal and business needs.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <i class="fas fa-users text-primary" style="font-size: 3rem;"></i>
+                        </div>
+                        <h5 class="card-title">Community Support</h5>
+                        <p class="card-text">Join a supportive community focused on mutual growth and financial empowerment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="bg-dark text-white py-5">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 mb-4">
+                <div class="d-flex flex-column align-items-center">
+                    <i class="fas fa-users mb-2" style="font-size: 2.5rem;"></i>
+                    <h3 class="fw-bold">500+</h3>
+                    <p class="text-muted">Active Members</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="d-flex flex-column align-items-center">
+                    <i class="fas fa-rupee-sign mb-2" style="font-size: 2.5rem;"></i>
+                    <h3 class="fw-bold">₹50L+</h3>
+                    <p class="text-muted">Loans Disbursed</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="d-flex flex-column align-items-center">
+                    <i class="fas fa-calendar mb-2" style="font-size: 2.5rem;"></i>
+                    <h3 class="fw-bold">10+</h3>
+                    <p class="text-muted">Years of Service</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="d-flex flex-column align-items-center">
+                    <i class="fas fa-star mb-2" style="font-size: 2.5rem;"></i>
+                    <h3 class="fw-bold">4.8/5</h3>
+                    <p class="text-muted">Member Satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="display-6 fw-bold mb-3">Ready to Join Our Community?</h2>
+                <p class="lead text-muted mb-4">Start your journey with Kafal Cooperative Society today and experience the power of financial cooperation.</p>
+                <a href="{{ url_for('member_register') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-arrow-right me-2"></i>Get Started Now
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

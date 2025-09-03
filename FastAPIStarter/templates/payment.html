@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+
+{% block title %}Membership Fee Payment - Kafal Cooperative Society{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <img src="{{ url_for('static', filename='images/kafal_logo.png') }}" alt="Kafal Logo" height="80" class="mb-3">
+                        <h2 class="mb-1">Membership Fee Payment</h2>
+                        <p class="text-muted">Complete your membership activation</p>
+                    </div>
+
+                    <!-- Payment Deadline Alert -->
+                    <div class="alert alert-warning text-center mb-4" role="alert">
+                        <h5 class="alert-heading">
+                            <i class="fas fa-clock me-2"></i>Payment Deadline
+                        </h5>
+                        <p class="mb-2">You have limited time to complete your payment.</p>
+                        <div id="countdown" class="h4 text-danger">
+                            <span id="hours">00</span>:
+                            <span id="minutes">00</span>:
+                            <span id="seconds">00</span>
+                        </div>
+                        <small class="text-muted">Hours : Minutes : Seconds remaining</small>
+                    </div>
+
+                    <!-- Payment Details -->
+                    <div class="card bg-light mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="fas fa-file-invoice-dollar me-2"></i>Payment Details
+                            </h5>
+                            <div class="row">
+                                <div class="col-6">
+                                    <strong>Member Name:</strong><br>
+                                    <span class="text-muted">{{ current_user.full_name }}</span>
+                                </div>
+                                <div class="col-6">
+                                    <strong>Email:</strong><br>
+                                    <span class="text-muted">{{ current_user.email }}</span>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="row">
+                                <div class="col-6">
+                                    <strong>Membership Fee:</strong><br>
+                                    <span class="h5 text-primary">₹{{ "%.2f"|format(membership_fee) }}</span>
+                                </div>
+                                <div class="col-6">
+                                    <strong>Payment Method:</strong><br>
+                                    <span class="text-muted">Secure Online Payment</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Benefits -->
+                    <div class="mb-4">
+                        <h6 class="mb-3">
+                            <i class="fas fa-star me-2"></i>Membership Benefits
+                        </h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-piggy-bank text-success me-2"></i>
+                                    <small>Savings Account with 6% Interest</small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-hand-holding-usd text-info me-2"></i>
+                                    <small>Low Interest Loans</small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-users text-warning me-2"></i>
+                                    <small>Community Support</small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-graduation-cap text-primary me-2"></i>
+                                    <small>Financial Literacy Programs</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Methods -->
+                    <div class="mb-4">
+                        <h6 class="mb-3">
+                            <i class="fas fa-credit-card me-2"></i>Accepted Payment Methods
+                        </h6>
+                        <div class="row g-2">
+                            <div class="col-6 col-md-4">
+                                <div class="card text-center py-2 border-success">
+                                    <div class="card-body p-2">
+                                        <i class="fas fa-credit-card text-success" style="font-size: 1.5rem;"></i>
+                                        <small class="d-block mt-1"><strong>Credit Cards</strong></small>
+                                        <small class="text-muted">Available Now</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <div class="card text-center py-2 border-success">
+                                    <div class="card-body p-2">
+                                        <i class="fas fa-credit-card text-success" style="font-size: 1.5rem;"></i>
+                                        <small class="d-block mt-1"><strong>Debit Cards</strong></small>
+                                        <small class="text-muted">Available Now</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <div class="card text-center py-2 border-warning">
+                                    <div class="card-body p-2">
+                                        <i class="fas fa-mobile-alt text-warning" style="font-size: 1.5rem;"></i>
+                                        <small class="d-block mt-1"><strong>UPI & Others</strong></small>
+                                        <small class="text-muted">Coming Soon</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Notice -->
+                    <div class="alert alert-info mb-4" role="alert">
+                        <h6 class="alert-heading">
+                            <i class="fas fa-shield-alt me-2"></i>Secure Payment
+                        </h6>
+                        <small>
+                            Your payment is processed securely through Stripe. We currently support all major credit and debit cards. 
+                            UPI, net banking, and digital wallets will be available soon. We do not store your payment information. 
+                            All transactions are encrypted and protected by industry-standard security measures.
+                        </small>
+                    </div>
+
+                    <!-- Payment Form -->
+                    <form method="POST" action="{{ url_for('create_checkout_session') }}">
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-rupee-sign me-2"></i>Pay ₹{{ "%.2f"|format(membership_fee) }} Now
+                            </button>
+                            <small class="text-center text-muted mt-2">
+                                Choose your preferred payment method on the next page
+                            </small>
+                        </div>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <p class="small text-muted">
+                            <i class="fas fa-lock me-1"></i>
+                            Powered by Stripe - Secure Payment Processing
+                        </p>
+                        <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                            <span class="badge bg-success">Credit Cards</span>
+                            <span class="badge bg-success">Debit Cards</span>
+                            <span class="badge bg-warning">UPI Coming Soon</span>
+                            <span class="badge bg-warning">Net Banking Soon</span>
+                        </div>
+                        <div class="d-flex justify-content-center gap-3 mt-2">
+                            <i class="fab fa-cc-visa text-muted" style="font-size: 1.2rem;"></i>
+                            <i class="fab fa-cc-mastercard text-muted" style="font-size: 1.2rem;"></i>
+                            <i class="fab fa-cc-amex text-muted" style="font-size: 1.2rem;"></i>
+                            <i class="fab fa-cc-discover text-muted" style="font-size: 1.2rem;"></i>
+                        </div>
+                    </div>
+
+                    <!-- Help Section -->
+                    <div class="text-center mt-4">
+                        <hr>
+                        <h6 class="mb-3">Need Help?</h6>
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <a href="#" class="btn btn-outline-secondary btn-sm w-100">
+                                    <i class="fas fa-phone me-1"></i>Call Support
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <a href="#" class="btn btn-outline-secondary btn-sm w-100">
+                                    <i class="fas fa-envelope me-1"></i>Email Us
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Calculate time remaining
+    const timeRemaining = {{ time_remaining.total_seconds() }};
+    let remainingSeconds = Math.max(0, timeRemaining);
+
+    const hoursElement = document.getElementById('hours');
+    const minutesElement = document.getElementById('minutes');
+    const secondsElement = document.getElementById('seconds');
+
+    function updateCountdown() {
+        if (remainingSeconds <= 0) {
+            // Time expired - redirect or disable payment
+            hoursElement.textContent = '00';
+            minutesElement.textContent = '00';
+            secondsElement.textContent = '00';
+            
+            // Disable payment button and show expired message
+            const paymentBtn = document.querySelector('button[type="submit"]');
+            if (paymentBtn) {
+                paymentBtn.disabled = true;
+                paymentBtn.innerHTML = '<i class="fas fa-times me-2"></i>Payment Deadline Expired';
+                paymentBtn.classList.remove('btn-primary');
+                paymentBtn.classList.add('btn-danger');
+            }
+            
+            // Show expired alert
+            const countdownAlert = document.querySelector('.alert-warning');
+            if (countdownAlert) {
+                countdownAlert.classList.remove('alert-warning');
+                countdownAlert.classList.add('alert-danger');
+                countdownAlert.innerHTML = `
+                    <h5 class="alert-heading">
+                        <i class="fas fa-times-circle me-2"></i>Payment Deadline Expired
+                    </h5>
+                    <p class="mb-0">Your payment deadline has expired. Your membership application has been cancelled.</p>
+                `;
+            }
+            
+            // Optionally redirect after a delay
+            setTimeout(() => {
+                window.location.href = "{{ url_for('member_login') }}";
+            }, 5000);
+            
+            return;
+        }
+
+        const hours = Math.floor(remainingSeconds / 3600);
+        const minutes = Math.floor((remainingSeconds % 3600) / 60);
+        const seconds = remainingSeconds % 60;
+
+        hoursElement.textContent = hours.toString().padStart(2, '0');
+        minutesElement.textContent = minutes.toString().padStart(2, '0');
+        secondsElement.textContent = seconds.toString().padStart(2, '0');
+
+        remainingSeconds--;
+    }
+
+    // Update countdown immediately and then every second
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+});
+</script>
+{% endblock %}

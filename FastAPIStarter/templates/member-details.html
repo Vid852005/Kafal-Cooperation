@@ -1,0 +1,298 @@
+{% extends "base.html" %}
+
+{% block title %}{{ member.full_name }} - Member Details{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ url_for('admin_dashboard') }}">Dashboard</a></li>
+                    <li class="breadcrumb-item"><a href="{{ url_for('admin_member_management') }}">Member Management</a></li>
+                    <li class="breadcrumb-item active">{{ member.full_name }}</li>
+                </ol>
+            </nav>
+            <h1 class="h3 mb-1">Member Details</h1>
+            <p class="text-muted">Comprehensive member information and actions</p>
+        </div>
+        <div class="col-auto">
+            <div class="btn-group">
+                <button class="btn btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                    <i class="fas fa-exclamation-triangle me-1"></i>Emergency Actions
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item text-warning" href="{{ url_for('emergency_action', member_id=member.id, action='freeze') }}"
+                           onclick="return confirm('Freeze {{ member.full_name }}\'s account?')">
+                        <i class="fas fa-snowflake me-2"></i>Freeze Account
+                    </a></li>
+                    <li><a class="dropdown-item text-danger" href="{{ url_for('emergency_action', member_id=member.id, action='suspend') }}"
+                           onclick="return confirm('Suspend {{ member.full_name }}\'s account?')">
+                        <i class="fas fa-ban me-2"></i>Suspend Account
+                    </a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item text-success" href="{{ url_for('emergency_action', member_id=member.id, action='activate') }}"
+                           onclick="return confirm('Reactivate {{ member.full_name }}\'s account?')">
+                        <i class="fas fa-check-circle me-2"></i>Reactivate Account
+                    </a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Member Profile -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <div class="avatar bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" 
+                         style="width: 80px; height: 80px; font-size: 2rem;">
+                        {{ member.first_name[0] }}{{ member.last_name[0] }}
+                    </div>
+                    <h5 class="mb-1">{{ member.full_name }}</h5>
+                    <p class="text-muted mb-3">Member ID: {{ member.id }}</p>
+                    <span class="badge bg-{{ 'success' if member.membership_status.value == 'active' else 'warning' if member.membership_status.value == 'payment_pending' else 'info' if member.membership_status.value == 'pending' else 'secondary' }} fs-6">
+                        {{ member.membership_status.value.replace('_', ' ').title() }}
+                    </span>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="fas fa-address-card me-2"></i>Contact Information
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-sm-4"><strong>Email:</strong></div>
+                        <div class="col-sm-8">{{ member.email }}</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-4"><strong>Phone:</strong></div>
+                        <div class="col-sm-8">{{ member.phone or 'Not provided' }}</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-4"><strong>Address:</strong></div>
+                        <div class="col-sm-8">{{ member.address or 'Not provided' }}</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-4"><strong>Date of Birth:</strong></div>
+                        <div class="col-sm-8">{{ member.date_of_birth.strftime('%d/%m/%Y') if member.date_of_birth else 'Not provided' }}</div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-4"><strong>Joined:</strong></div>
+                        <div class="col-sm-8">{{ member.created_at.strftime('%d/%m/%Y') }}</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Uploaded Documents -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="fas fa-file-pdf me-2"></i>Uploaded Documents
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fas fa-id-card me-2 text-primary"></i>
+                                <strong>Aadhaar Card:</strong>
+                                <span class="ms-2">
+                                    {% if member.aadhaar_document %}
+                                        <a href="{{ url_for('download_document', member_id=member.id, doc_type='aadhaar') }}" 
+                                           class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-download me-1"></i>Download PDF
+                                        </a>
+                                        <small class="text-success ms-2"><i class="fas fa-check-circle me-1"></i>Uploaded</small>
+                                    {% else %}
+                                        <small class="text-muted"><i class="fas fa-times-circle me-1"></i>Not uploaded</small>
+                                    {% endif %}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fas fa-credit-card me-2 text-success"></i>
+                                <strong>PAN Card:</strong>
+                                <span class="ms-2">
+                                    {% if member.pan_document %}
+                                        <a href="{{ url_for('download_document', member_id=member.id, doc_type='pan') }}" 
+                                           class="btn btn-sm btn-outline-success">
+                                            <i class="fas fa-download me-1"></i>Download PDF
+                                        </a>
+                                        <small class="text-success ms-2"><i class="fas fa-check-circle me-1"></i>Uploaded</small>
+                                    {% else %}
+                                        <small class="text-muted"><i class="fas fa-times-circle me-1"></i>Not uploaded</small>
+                                    {% endif %}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fas fa-certificate me-2 text-info"></i>
+                                <strong>Age Proof:</strong>
+                                <span class="ms-2">
+                                    {% if member.age_proof_document %}
+                                        <a href="{{ url_for('download_document', member_id=member.id, doc_type='age_proof') }}" 
+                                           class="btn btn-sm btn-outline-info">
+                                            <i class="fas fa-download me-1"></i>Download PDF
+                                        </a>
+                                        <small class="text-success ms-2"><i class="fas fa-check-circle me-1"></i>Uploaded</small>
+                                    {% else %}
+                                        <small class="text-muted"><i class="fas fa-times-circle me-1"></i>Not uploaded</small>
+                                    {% endif %}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    {% if not member.aadhaar_document and not member.pan_document and not member.age_proof_document %}
+                    <div class="alert alert-warning mt-3">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>No documents uploaded:</strong> This member has not uploaded any verification documents yet.
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Member Activity -->
+        <div class="col-lg-8">
+            <!-- Financial Summary -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="fas fa-chart-line me-2"></i>Financial Summary
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <h6 class="mb-1">{{ loans|length }}</h6>
+                                    <small class="text-muted">Total Loans</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <h6 class="mb-1">₹{{ "%.2f"|format(loans|selectattr('status.value', 'equalto', 'disbursed')|map(attribute='amount')|sum) }}</h6>
+                                    <small class="text-muted">Active Loan Amount</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <h6 class="mb-1">{{ transactions|length }}</h6>
+                                    <small class="text-muted">Transactions</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loans -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="fas fa-file-contract me-2"></i>Loan History
+                    </h6>
+                </div>
+                <div class="card-body">
+                    {% if loans %}
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Applied</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for loan in loans %}
+                                <tr>
+                                    <td>{{ loan.loan_type.title() }}</td>
+                                    <td>₹{{ "%.0f"|format(loan.amount) }}</td>
+                                    <td>
+                                        <span class="badge bg-{{ 'success' if loan.status.value == 'disbursed' else 'warning' if loan.status.value == 'pending' else 'info' if loan.status.value == 'approved' else 'secondary' }}">
+                                            {{ loan.status.value.title() }}
+                                        </span>
+                                    </td>
+                                    <td>{{ loan.applied_at.strftime('%d/%m/%Y') }}</td>
+                                    <td>{{ loan.purpose[:30] + '...' if loan.purpose and loan.purpose|length > 30 else loan.purpose or '-' }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-3">
+                        <i class="fas fa-file-contract text-muted" style="font-size: 2rem;"></i>
+                        <p class="text-muted mt-2 mb-0">No loan applications</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="fas fa-exchange-alt me-2"></i>Recent Transactions
+                    </h6>
+                </div>
+                <div class="card-body">
+                    {% if transactions %}
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for transaction in transactions %}
+                                <tr>
+                                    <td>{{ transaction.created_at.strftime('%d/%m/%Y') }}</td>
+                                    <td>
+                                        <span class="badge bg-{{ 'success' if transaction.transaction_type.value in ['deposit', 'membership_fee'] else 'info' }}">
+                                            {{ transaction.transaction_type.value.replace('_', ' ').title() }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="text-{{ 'success' if transaction.transaction_type.value in ['deposit', 'membership_fee'] else 'primary' }}">
+                                            ₹{{ "%.2f"|format(transaction.amount) }}
+                                        </span>
+                                    </td>
+                                    <td>{{ transaction.description or '-' }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-3">
+                        <i class="fas fa-exchange-alt text-muted" style="font-size: 2rem;"></i>
+                        <p class="text-muted mt-2 mb-0">No transactions yet</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kafal Cooperative Society</title>
+    <meta http-equiv="refresh" content="0; url=./static-site/index.html">
+    <link rel="canonical" href="./static-site/index.html">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        .logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1rem;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #667eea;
+            font-weight: bold;
+        }
+        h1 {
+            margin: 1rem 0;
+            font-size: 2.5rem;
+        }
+        p {
+            margin: 1rem 0;
+            font-size: 1.2rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #fff;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 10px;
+            transition: transform 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">KC</div>
+        <h1>Kafal Cooperative Society</h1>
+        <p>Welcome to our cooperative banking platform</p>
+        <p>Redirecting to main site...</p>
+        <a href="./static-site/index.html" class="btn">Enter Site</a>
+        <a href="./static-site/member-login.html" class="btn">Member Login</a>
+        <a href="./static-site/admin-login.html" class="btn">Admin Login</a>
+    </div>
+    
+    <script>
+        // Fallback redirect if meta refresh doesn't work
+        setTimeout(function() {
+            window.location.href = './static-site/index.html';
+        }, 3000);
+    </script>
+</body>
+</html>

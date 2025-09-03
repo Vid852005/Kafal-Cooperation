@@ -1,0 +1,73 @@
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label for="amount" class="form-label">Initial Deposit Amount (₹) *</label>
+        <input type="number" class="form-control" id="amount" name="amount" min="500" max="100000" required>
+        <div class="form-text">Minimum: ₹500 | Maximum: ₹1,00,000</div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label for="accountType" class="form-label">Savings Account Type *</label>
+        <select class="form-select" id="accountType" name="accountType" required>
+            <option value="">Select Account Type</option>
+            <option value="regular">Regular Savings (6% interest)</option>
+            <option value="premium">Premium Savings (6.5% interest - Min ₹10,000)</option>
+        </select>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label for="nomineeName" class="form-label">Nominee Name *</label>
+        <input type="text" class="form-control" id="nomineeName" name="nomineeName" required maxlength="100">
+    </div>
+    <div class="col-md-6 mb-3">
+        <label for="nomineeRelation" class="form-label">Relationship with Nominee *</label>
+        <select class="form-select" id="nomineeRelation" name="nomineeRelation" required>
+            <option value="">Select Relationship</option>
+            <option value="spouse">Spouse</option>
+            <option value="son">Son</option>
+            <option value="daughter">Daughter</option>
+            <option value="father">Father</option>
+            <option value="mother">Mother</option>
+            <option value="other">Other</option>
+        </select>
+    </div>
+</div>
+
+<div class="mb-3">
+    <label for="purpose" class="form-label">Purpose of Account *</label>
+    <select class="form-select" id="purpose" name="purpose" required>
+        <option value="">Select Purpose</option>
+        <option value="personal_savings">Personal Savings</option>
+        <option value="emergency_fund">Emergency Fund</option>
+        <option value="business_savings">Business Savings</option>
+        <option value="education">Education Savings</option>
+        <option value="retirement">Retirement Savings</option>
+        <option value="other">Other</option>
+    </select>
+</div>
+
+<div class="card bg-light mb-4">
+    <div class="card-body">
+        <h6 class="card-title">
+            <i class="fas fa-piggy-bank me-2"></i>Savings Account Benefits
+        </h6>
+        <div class="row text-center">
+            <div class="col-md-3">
+                <strong>Interest Rate</strong>
+                <p class="mb-0 text-primary">6% - 6.5%</p>
+            </div>
+            <div class="col-md-3">
+                <strong>Monthly Statements</strong>
+                <p class="mb-0 text-info">Free</p>
+            </div>
+            <div class="col-md-3">
+                <strong>ATM Withdrawals</strong>
+                <p class="mb-0 text-warning">5 free per month</p>
+            </div>
+            <div class="col-md-3">
+                <strong>Online Banking</strong>
+                <p class="mb-0 text-success">24/7 Access</p>
+            </div>
+        </div>
+    </div>
+</div>

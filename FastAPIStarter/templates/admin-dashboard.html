@@ -1,0 +1,330 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Kafal Cooperative Society{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Welcome Header -->
+    <div class="row mb-4">
+        <div class="col">
+            <h1 class="h3 mb-1">Admin Dashboard</h1>
+            <p class="text-muted">Manage cooperative operations and member services</p>
+        </div>
+        <div class="col-auto">
+            <div class="btn-group" role="group">
+                <a href="{{ url_for('admin_member_management') }}" class="btn btn-outline-primary">
+                    <i class="fas fa-users me-1"></i>Member Management
+                </a>
+                <a href="{{ url_for('admin_money_management') }}" class="btn btn-outline-success">
+                    <i class="fas fa-coins me-1"></i>Money Management
+                </a>
+                <a href="{{ url_for('admin_notices') }}" class="btn btn-outline-info">
+                    <i class="fas fa-bullhorn me-1"></i>Notices
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-3 col-md-6">
+            <div class="card text-center bg-primary text-white">
+                <div class="card-body">
+                    <div class="mb-2">
+                        <i class="fas fa-users" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h4 class="mb-1">{{ total_members }}</h4>
+                    <p class="mb-0">Total Members</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="card text-center bg-success text-white">
+                <div class="card-body">
+                    <div class="mb-2">
+                        <i class="fas fa-hand-holding-usd" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h4 class="mb-1">{{ total_loans }}</h4>
+                    <p class="mb-0">Total Loans</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="card text-center bg-warning text-white">
+                <div class="card-body">
+                    <div class="mb-2">
+                        <i class="fas fa-clock" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h4 class="mb-1">{{ total_pending_loans }}</h4>
+                    <p class="mb-0">Pending Loans</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="card text-center bg-info text-white">
+                <div class="card-body">
+                    <div class="mb-2">
+                        <i class="fas fa-rupee-sign" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h4 class="mb-1">₹{{ "%.2f"|format(total_loan_amount / 100000) }}L</h4>
+                    <p class="mb-0">Total Disbursed</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <!-- Expired Payments Alert -->
+        {% if expired_payments %}
+        <div class="col-12">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Expired Payment Deadlines
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-3">The following members have missed their 24-hour payment deadline:</p>
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Approved Date</th>
+                                    <th>Payment Due</th>
+                                    <th>Days Overdue</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for member in expired_payments %}
+                                <tr>
+                                    <td>{{ member.full_name }}</td>
+                                    <td>{{ member.email }}</td>
+                                    <td>{{ member.approved_at.strftime('%d/%m/%Y %I:%M %p') if member.approved_at else '-' }}</td>
+                                    <td>{{ member.payment_due_date.strftime('%d/%m/%Y %I:%M %p') if member.payment_due_date else '-' }}</td>
+                                    <td>
+                                        {% if member.payment_due_date %}
+                                        <span class="badge bg-danger">{{ (now() - member.payment_due_date).days }} days</span>
+                                        {% else %}
+                                        -
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <a href="{{ url_for('cancel_expired_member', member_id=member.id) }}" 
+                                           class="btn btn-danger btn-sm"
+                                           onclick="return confirm('Are you sure you want to cancel this member due to expired payment?')">
+                                            <i class="fas fa-ban me-1"></i>Cancel Member
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Pending Member Approvals -->
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-user-clock me-2"></i>Pending Member Approvals
+                    </h5>
+                    <span class="badge bg-warning">{{ pending_members|length }}</span>
+                </div>
+                <div class="card-body">
+                    {% if pending_members %}
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Applied</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for member in pending_members %}
+                                <tr>
+                                    <td>{{ member.full_name }}</td>
+                                    <td>{{ member.email }}</td>
+                                    <td>{{ member.created_at.strftime('%d/%m/%Y') }}</td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="{{ url_for('approve_member', member_id=member.id) }}" 
+                                               class="btn btn-success btn-sm"
+                                               onclick="return confirm('Approve {{ member.full_name }}? They will have 24 hours to complete payment.')">
+                                                <i class="fas fa-check"></i>
+                                            </a>
+                                            <a href="{{ url_for('reject_member', member_id=member.id) }}" 
+                                               class="btn btn-danger btn-sm"
+                                               onclick="return confirm('Reject {{ member.full_name }}?')">
+                                                <i class="fas fa-times"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-3">
+                        <i class="fas fa-user-check text-muted" style="font-size: 2rem;"></i>
+                        <p class="text-muted mt-2 mb-0">No pending approvals</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Pending Loan Applications -->
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-file-alt me-2"></i>Pending Loan Applications
+                    </h5>
+                    <span class="badge bg-warning">{{ pending_loans|length }}</span>
+                </div>
+                <div class="card-body">
+                    {% if pending_loans %}
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Borrower</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Applied</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for loan in pending_loans %}
+                                <tr>
+                                    <td>{{ loan.borrower.full_name }}</td>
+                                    <td>{{ loan.loan_type.title() }}</td>
+                                    <td>₹{{ "%.0f"|format(loan.amount) }}</td>
+                                    <td>{{ loan.applied_at.strftime('%d/%m/%Y') }}</td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <button class="btn btn-success btn-sm">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-3">
+                        <i class="fas fa-file-check text-muted" style="font-size: 2rem;"></i>
+                        <p class="text-muted mt-2 mb-0">No pending applications</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Admin Requests -->
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-user-shield me-2"></i>Pending Admin Requests
+                    </h5>
+                    <span class="badge bg-info">{{ pending_admin_requests|length }}</span>
+                </div>
+                <div class="card-body">
+                    {% if pending_admin_requests %}
+                    {% for request in pending_admin_requests %}
+                    <div class="border-bottom pb-3 mb-3">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="mb-1">{{ request.first_name }} {{ request.last_name }}</h6>
+                                <p class="text-muted small mb-1">{{ request.position }} - {{ request.department.title() }}</p>
+                                <p class="small mb-0">{{ request.justification[:100] }}...</p>
+                            </div>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-success" title="Approve">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                                <button class="btn btn-danger" title="Reject">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <div class="text-center py-3">
+                        <i class="fas fa-user-shield text-muted" style="font-size: 2rem;"></i>
+                        <p class="text-muted mt-2 mb-0">No pending admin requests</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Members -->
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-users me-2"></i>Recent Members
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if recent_members %}
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Status</th>
+                                    <th>Joined</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for member in recent_members %}
+                                <tr>
+                                    <td>{{ member.full_name }}</td>
+                                    <td>{{ member.email }}</td>
+                                    <td>
+                                        <span class="badge bg-{{ 'success' if member.membership_status.value == 'active' else 'warning' if member.membership_status.value == 'payment_pending' else 'secondary' }}">
+                                            {{ member.membership_status.value.replace('_', ' ').title() }}
+                                        </span>
+                                    </td>
+                                    <td>{{ member.created_at.strftime('%d/%m/%Y') }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-3">
+                        <i class="fas fa-users text-muted" style="font-size: 2rem;"></i>
+                        <p class="text-muted mt-2 mb-0">No members yet</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

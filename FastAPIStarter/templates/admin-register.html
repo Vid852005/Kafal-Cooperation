@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Registration - Kafal Cooperative Society{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-7">
+            <div class="card">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <img src="{{ url_for('static', filename='images/kafal_logo.png') }}" alt="Kafal Logo" height="80" class="mb-3">
+                        <h2 class="mb-1">Admin Access Request</h2>
+                        <p class="text-muted">Request administrative privileges</p>
+                    </div>
+
+                    <form method="POST">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="firstName" class="form-label">First Name *</label>
+                                <input type="text" class="form-control" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="lastName" class="form-label">Last Name *</label>
+                                <input type="text" class="form-control" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label">Phone Number *</label>
+                                <input type="tel" class="form-control" id="phone" name="phone" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="employeeId" class="form-label">Employee ID *</label>
+                                <input type="text" class="form-control" id="employeeId" name="employeeId" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="department" class="form-label">Department *</label>
+                                <select class="form-select" id="department" name="department" required>
+                                    <option value="">Select Department</option>
+                                    <option value="operations">Operations</option>
+                                    <option value="finance">Finance</option>
+                                    <option value="member_services">Member Services</option>
+                                    <option value="loan_department">Loan Department</option>
+                                    <option value="administration">Administration</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="position" class="form-label">Position/Designation *</label>
+                                <input type="text" class="form-control" id="position" name="position" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="accessLevel" class="form-label">Requested Access Level *</label>
+                                <select class="form-select" id="accessLevel" name="accessLevel" required>
+                                    <option value="">Select Access Level</option>
+                                    <option value="admin">Admin</option>
+                                    <option value="super_admin">Super Admin</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="supervisor" class="form-label">Supervisor Email *</label>
+                            <input type="email" class="form-control" id="supervisor" name="supervisor" required>
+                            <div class="form-text">Email of your direct supervisor for verification</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="justification" class="form-label">Justification for Admin Access *</label>
+                            <textarea class="form-control" id="justification" name="justification" rows="4" required placeholder="Please provide a detailed justification for why you need admin access..."></textarea>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="password" class="form-label">Password *</label>
+                                <input type="password" class="form-control" id="password" name="password" required minlength="8">
+                                <div class="form-text">Minimum 8 characters</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="confirmPassword" class="form-label">Confirm Password *</label>
+                                <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required minlength="8">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="terms" required>
+                                <label class="form-check-label" for="terms">
+                                    I acknowledge that admin access is subject to approval and I will use the privileges responsibly
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 mb-3">
+                            <i class="fas fa-paper-plane me-2"></i>Submit Request
+                        </button>
+                    </form>
+
+                    <div class="text-center">
+                        <p class="mb-0">Already have admin access?</p>
+                        <a href="{{ url_for('admin_login') }}" class="text-decoration-none">
+                            <i class="fas fa-sign-in-alt me-1"></i>Admin Login
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

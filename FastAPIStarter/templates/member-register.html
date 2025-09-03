@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+
+{% block title %}Member Registration - Kafal Cooperative Society{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-7">
+            <div class="card">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <img src="{{ url_for('static', filename='images/kafal_logo.png') }}" alt="Kafal Logo" height="80" class="mb-3">
+                        <h2 class="mb-1">Member Registration</h2>
+                        <p class="text-muted">Join Kafal Cooperative Society</p>
+                    </div>
+
+                    <form method="POST" enctype="multipart/form-data">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="firstName" class="form-label">First Name *</label>
+                                <input type="text" class="form-control" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="lastName" class="form-label">Last Name *</label>
+                                <input type="text" class="form-control" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label">Phone Number *</label>
+                                <input type="tel" class="form-control" id="phone" name="phone" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Address</label>
+                            <textarea class="form-control" id="address" name="address" rows="2"></textarea>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="city" class="form-label">City</label>
+                                <input type="text" class="form-control" id="city" name="city">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="state" class="form-label">State</label>
+                                <input type="text" class="form-control" id="state" name="state">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="pincode" class="form-label">Pincode</label>
+                                <input type="text" class="form-control" id="pincode" name="pincode">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="aadhaarNumber" class="form-label">Aadhaar Number</label>
+                                <input type="text" class="form-control" id="aadhaarNumber" name="aadhaarNumber" maxlength="12">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="panNumber" class="form-label">PAN Number</label>
+                                <input type="text" class="form-control" id="panNumber" name="panNumber" maxlength="10" style="text-transform: uppercase;">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="dateOfBirth" class="form-label">Date of Birth</label>
+                                <input type="date" class="form-control" id="dateOfBirth" name="dateOfBirth">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="gender" class="form-label">Gender</label>
+                                <select class="form-select" id="gender" name="gender">
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="maritalStatus" class="form-label">Marital Status</label>
+                                <select class="form-select" id="maritalStatus" name="maritalStatus">
+                                    <option value="">Select Status</option>
+                                    <option value="single">Single</option>
+                                    <option value="married">Married</option>
+                                    <option value="divorced">Divorced</option>
+                                    <option value="widowed">Widowed</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="occupation" class="form-label">Occupation</label>
+                                <input type="text" class="form-control" id="occupation" name="occupation">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="monthlyIncome" class="form-label">Monthly Income</label>
+                                <input type="number" class="form-control" id="monthlyIncome" name="monthlyIncome" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="employerName" class="form-label">Employer Name</label>
+                            <input type="text" class="form-control" id="employerName" name="employerName">
+                        </div>
+
+                        <!-- Document Upload Section -->
+                        <div class="mb-4">
+                            <h5 class="mb-3"><i class="fas fa-file-pdf me-2"></i>Document Upload</h5>
+                            <div class="alert alert-info">
+                                <small><i class="fas fa-info-circle me-1"></i> Please upload clear, readable PDF documents. Maximum file size: 5MB per document.</small>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="aadhaarDocument" class="form-label">Aadhaar Card (PDF)</label>
+                                    <input type="file" class="form-control" id="aadhaarDocument" name="aadhaarDocument" accept=".pdf" onchange="validateFile(this, 'aadhaar')">
+                                    <div class="form-text">Upload your Aadhaar card in PDF format</div>
+                                    <div id="aadhaar-error" class="text-danger small" style="display: none;"></div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="panDocument" class="form-label">PAN Card (PDF)</label>
+                                    <input type="file" class="form-control" id="panDocument" name="panDocument" accept=".pdf" onchange="validateFile(this, 'pan')">
+                                    <div class="form-text">Upload your PAN card in PDF format</div>
+                                    <div id="pan-error" class="text-danger small" style="display: none;"></div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="ageProofDocument" class="form-label">Age Proof (PDF)</label>
+                                    <input type="file" class="form-control" id="ageProofDocument" name="ageProofDocument" accept=".pdf" onchange="validateFile(this, 'age_proof')">
+                                    <div class="form-text">Birth certificate or 10th class certificate</div>
+                                    <div id="age_proof-error" class="text-danger small" style="display: none;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="password" class="form-label">Password *</label>
+                                <input type="password" class="form-control" id="password" name="password" required minlength="8">
+                                <div class="form-text">Minimum 8 characters</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="confirmPassword" class="form-label">Confirm Password *</label>
+                                <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required minlength="8">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="terms" required>
+                                <label class="form-check-label" for="terms">
+                                    I agree to the terms and conditions of Kafal Cooperative Society
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 mb-3">
+                            <i class="fas fa-user-plus me-2"></i>Register
+                        </button>
+                    </form>
+
+                    <div class="text-center">
+                        <p class="mb-0">Already have an account?</p>
+                        <a href="{{ url_for('member_login') }}" class="text-decoration-none">
+                            <i class="fas fa-sign-in-alt me-1"></i>Login Here
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function validateFile(input, docType) {
+    const errorDiv = document.getElementById(docType + '-error');
+    const file = input.files[0];
+    
+    // Reset previous errors
+    errorDiv.style.display = 'none';
+    input.classList.remove('is-invalid');
+    
+    if (file) {
+        // Check file type
+        if (file.type !== 'application/pdf') {
+            errorDiv.textContent = 'Only PDF files are allowed.';
+            errorDiv.style.display = 'block';
+            input.classList.add('is-invalid');
+            input.value = '';
+            return false;
+        }
+        
+        // Check file size (5MB limit)
+        const maxSize = 5 * 1024 * 1024; // 5MB in bytes
+        if (file.size > maxSize) {
+            errorDiv.textContent = 'File size must be less than 5MB.';
+            errorDiv.style.display = 'block';
+            input.classList.add('is-invalid');
+            input.value = '';
+            return false;
+        }
+        
+        // File is valid
+        input.classList.add('is-valid');
+        return true;
+    }
+}
+
+// Password confirmation validation
+document.getElementById('confirmPassword').addEventListener('input', function() {
+    const password = document.getElementById('password').value;
+    const confirmPassword = this.value;
+    
+    if (confirmPassword && password !== confirmPassword) {
+        this.setCustomValidity('Passwords do not match');
+        this.classList.add('is-invalid');
+    } else {
+        this.setCustomValidity('');
+        this.classList.remove('is-invalid');
+        if (confirmPassword) {
+            this.classList.add('is-valid');
+        }
+    }
+});
+</script>
+{% endblock %}

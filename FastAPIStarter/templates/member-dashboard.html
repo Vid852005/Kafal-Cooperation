@@ -1,0 +1,351 @@
+{% extends "base.html" %}
+
+{% block title %}Member Dashboard - Kafal Cooperative Society{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Welcome Header -->
+    <div class="row mb-4">
+        <div class="col">
+            <h1 class="h3 mb-1">Welcome, {{ current_user.full_name }}!</h1>
+            <p class="text-muted">Manage your cooperative account and services</p>
+        </div>
+    </div>
+
+    <!-- Payment Pending Alert -->
+    {% if current_user.membership_status.value == 'payment_pending' %}
+    <div class="alert alert-warning d-flex align-items-center mb-4" role="alert">
+        <i class="fas fa-exclamation-triangle me-3"></i>
+        <div>
+            <h6 class="alert-heading mb-2">Payment Required</h6>
+            <p class="mb-2">Your membership fee payment of ₹{{ current_user.membership_fee }} is pending.</p>
+            {% if current_user.payment_due_date %}
+                <small>Payment deadline: {{ current_user.payment_due_date.strftime('%d %B %Y at %I:%M %p') }}</small>
+            {% endif %}
+            <div class="mt-2">
+                <a href="{{ url_for('payment_page') }}" class="btn btn-warning btn-sm">
+                    <i class="fas fa-credit-card me-1"></i>Pay Now
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-3 col-md-6">
+            <div class="card text-center">
+                <div class="card-body">
+                    <div class="mb-2">
+                        <i class="fas fa-wallet text-primary" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h4 class="mb-1">₹{{ "%.2f"|format(current_user.total_balance) }}</h4>
+                    <p class="text-muted mb-0">Account Balance</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="card text-center">
+                <div class="card-body">
+                    <div class="mb-2">
+                        <i class="fas fa-concierge-bell text-success" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h4 class="mb-1">{{ total_services }}</h4>
+                    <p class="text-muted mb-0">Total Services</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="card text-center">
+                <div class="card-body">
+                    <div class="mb-2">
+                        <i class="fas fa-check-circle text-info" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h4 class="mb-1">{{ active_services }}</h4>
+                    <p class="text-muted mb-0">Active Services</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="card text-center">
+                <div class="card-body">
+                    <div class="mb-2">
+                        <i class="fas fa-credit-card text-warning" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h4 class="mb-1">{{ pending_payments }}</h4>
+                    <p class="text-muted mb-0">Pending Payments</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Quick Actions -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-bolt me-2"></i>Quick Actions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if current_user.membership_status.value == 'active' %}
+                    <a href="{{ url_for('services') }}" class="btn btn-outline-primary w-100 mb-2">
+                        <i class="fas fa-concierge-bell me-2"></i>Browse Services
+                    </a>
+                    <a href="{{ url_for('loan_application') }}" class="btn btn-outline-secondary w-100 mb-2">
+                        <i class="fas fa-file-alt me-2"></i>Apply for Loan
+                    </a>
+                    {% endif %}
+                    {% if current_user.membership_status.value == 'payment_pending' %}
+                    <a href="{{ url_for('payment_page') }}" class="btn btn-warning w-100 mb-2">
+                        <i class="fas fa-credit-card me-2"></i>Complete Payment
+                    </a>
+                    {% endif %}
+                    <button class="btn btn-outline-secondary w-100 mb-2">
+                        <i class="fas fa-download me-2"></i>Download Statement
+                    </button>
+                    <button class="btn btn-outline-info w-100">
+                        <i class="fas fa-headset me-2"></i>Contact Support
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-history me-2"></i>Recent Transactions
+                    </h5>
+                    <small class="text-muted">Last 5 transactions</small>
+                </div>
+                <div class="card-body">
+                    {% if recent_transactions %}
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Reference</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for transaction in recent_transactions %}
+                                <tr>
+                                    <td>{{ transaction.created_at.strftime('%d/%m/%Y') }}</td>
+                                    <td>
+                                        <span class="badge bg-{{ 'success' if transaction.transaction_type.value in ['deposit', 'interest_credit'] else 'info' }}">
+                                            {{ transaction.transaction_type.value.replace('_', ' ').title() }}
+                                        </span>
+                                    </td>
+                                    <td>₹{{ "%.2f"|format(transaction.amount) }}</td>
+                                    <td>{{ transaction.reference_number or '-' }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-receipt text-muted" style="font-size: 3rem;"></i>
+                        <p class="text-muted mt-3 mb-0">No transactions yet</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-1">
+        <!-- Loan Status -->
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-hand-holding-usd me-2"></i>Loan Applications
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if loans %}
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Loan Type</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Applied Date</th>
+                                    <th>EMI</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for loan in loans %}
+                                <tr>
+                                    <td>{{ loan.loan_type.title() }}</td>
+                                    <td>₹{{ "%.2f"|format(loan.amount) }}</td>
+                                    <td>
+                                        <span class="badge bg-{{ 'warning' if loan.status.value == 'pending' else 'success' if loan.status.value == 'approved' else 'info' if loan.status.value == 'disbursed' else 'secondary' }}">
+                                            {{ loan.status.value.title() }}
+                                        </span>
+                                    </td>
+                                    <td>{{ loan.applied_at.strftime('%d/%m/%Y') }}</td>
+                                    <td>₹{{ "%.2f"|format(loan.monthly_emi) }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-hand-holding-usd text-muted" style="font-size: 3rem;"></i>
+                        <p class="text-muted mt-3 mb-0">No loan applications yet</p>
+                        {% if current_user.membership_status.value == 'active' %}
+                        <a href="{{ url_for('loan_application') }}" class="btn btn-primary mt-2">
+                            <i class="fas fa-plus me-1"></i>Apply for Loan
+                        </a>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-bell me-2"></i>Notifications
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if notifications %}
+                    {% for notification in notifications %}
+                    <div class="d-flex align-items-start mb-3 pb-3 border-bottom">
+                        <i class="{{ notification.icon }} text-primary me-3 mt-1"></i>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-1">{{ notification.title }}</h6>
+                            <p class="small text-muted mb-1">{{ notification.message }}</p>
+                            <small class="text-muted">{{ notification.created_at.strftime('%d %b, %Y') }}</small>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <div class="text-center py-3">
+                        <i class="fas fa-bell text-muted" style="font-size: 2rem;"></i>
+                        <p class="text-muted mt-2 mb-0">No notifications</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Applications Section -->
+    <div class="row g-4 mt-1">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-concierge-bell me-2"></i>Service Applications
+                    </h5>
+                    <a href="{{ url_for('services') }}" class="btn btn-sm btn-outline-primary">
+                        <i class="fas fa-plus me-1"></i>Apply for Service
+                    </a>
+                </div>
+                <div class="card-body">
+                    {% if service_applications %}
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Service Type</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Applied Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for application in service_applications %}
+                                <tr>
+                                    <td>{{ application.service_type.value.replace('_', ' ').title() }}</td>
+                                    <td>₹{{ "{:,.2f}".format(application.amount) }}</td>
+                                    <td>
+                                        <span class="badge bg-{{ 'warning' if application.status.value == 'pending' else 'success' if application.status.value == 'active' else 'danger' if application.status.value == 'payment_pending' else 'secondary' }}">
+                                            {{ application.status.value.replace('_', ' ').title() }}
+                                        </span>
+                                    </td>
+                                    <td>{{ application.applied_at.strftime('%d/%m/%Y') }}</td>
+                                    <td>
+                                        {% if application.status.value == 'payment_pending' %}
+                                            <a href="{{ url_for('service_payment', application_id=application.id) }}" class="btn btn-sm btn-warning">
+                                                <i class="fas fa-credit-card me-1"></i>Pay Now
+                                            </a>
+                                        {% elif application.status.value == 'active' %}
+                                            <span class="text-success small">
+                                                <i class="fas fa-check-circle me-1"></i>Active
+                                            </span>
+                                        {% else %}
+                                            <span class="text-muted small">-</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-concierge-bell text-muted" style="font-size: 3rem;"></i>
+                        <p class="text-muted mt-3 mb-0">No service applications yet</p>
+                        <a href="{{ url_for('services') }}" class="btn btn-primary mt-2">
+                            <i class="fas fa-plus me-1"></i>Browse Services
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment History -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-credit-card me-2"></i>Payment History
+                    </h5>
+                </div>
+                <div class="card-body" style="max-height: 400px; overflow-y: auto;">
+                    {% if payment_logs %}
+                    {% for payment_log in payment_logs %}
+                    <div class="d-flex align-items-center mb-3 pb-3 border-bottom">
+                        <div class="me-3">
+                            <i class="fas fa-{{ 'check-circle text-success' if payment_log.payment_status.value == 'completed' else 'clock text-warning' if payment_log.payment_status.value == 'pending' else 'times-circle text-danger' }}" style="font-size: 1.2rem;"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-1">{{ payment_log.formatted_amount }}</h6>
+                            <p class="small text-muted mb-1">{{ payment_log.payment_type.replace('_', ' ').title() }}</p>
+                            <small class="text-muted">{{ payment_log.created_at.strftime('%d %b, %Y') }}</small>
+                        </div>
+                        <span class="badge bg-{{ 'success' if payment_log.payment_status.value == 'completed' else 'warning' if payment_log.payment_status.value == 'pending' else 'danger' }}">
+                            {{ payment_log.payment_status.value.title() }}
+                        </span>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <div class="text-center py-3">
+                        <i class="fas fa-credit-card text-muted" style="font-size: 2rem;"></i>
+                        <p class="text-muted mt-2 mb-0">No payment history</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,139 @@
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label for="serviceType" class="form-label">Advisory Service Type *</label>
+        <select class="form-select" id="serviceType" name="serviceType" required>
+            <option value="">Select Service Type</option>
+            <option value="investment_planning">Investment Planning</option>
+            <option value="tax_planning">Tax Planning</option>
+            <option value="retirement_planning">Retirement Planning</option>
+            <option value="insurance_planning">Insurance Planning</option>
+            <option value="debt_management">Debt Management</option>
+            <option value="comprehensive">Comprehensive Financial Planning</option>
+        </select>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label for="amount" class="form-label">Current Financial Portfolio Value (₹)</label>
+        <input type="number" class="form-control" id="amount" name="amount" min="0" max="10000000">
+        <div class="form-text">Optional - Helps us provide better advice</div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label for="riskProfile" class="form-label">Risk Profile *</label>
+        <select class="form-select" id="riskProfile" name="riskProfile" required>
+            <option value="">Select Risk Profile</option>
+            <option value="conservative">Conservative - Safety first</option>
+            <option value="moderate">Moderate - Balanced approach</option>
+            <option value="aggressive">Aggressive - High growth potential</option>
+        </select>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label for="timeHorizon" class="form-label">Investment Time Horizon *</label>
+        <select class="form-select" id="timeHorizon" name="timeHorizon" required>
+            <option value="">Select Time Horizon</option>
+            <option value="short_term">Short Term (< 3 years)</option>
+            <option value="medium_term">Medium Term (3-7 years)</option>
+            <option value="long_term">Long Term (> 7 years)</option>
+        </select>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label for="monthlyIncome" class="form-label">Monthly Income Range *</label>
+        <select class="form-select" id="monthlyIncome" name="monthlyIncome" required>
+            <option value="">Select Income Range</option>
+            <option value="below_25000">Below ₹25,000</option>
+            <option value="25000_50000">₹25,000 - ₹50,000</option>
+            <option value="50000_100000">₹50,000 - ₹1,00,000</option>
+            <option value="100000_200000">₹1,00,000 - ₹2,00,000</option>
+            <option value="above_200000">Above ₹2,00,000</option>
+        </select>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label for="consultationMode" class="form-label">Preferred Consultation Mode *</label>
+        <select class="form-select" id="consultationMode" name="consultationMode" required>
+            <option value="">Select Consultation Mode</option>
+            <option value="in_person">In-Person Meeting</option>
+            <option value="video_call">Video Call</option>
+            <option value="phone_call">Phone Call</option>
+            <option value="email">Email Consultation</option>
+        </select>
+    </div>
+</div>
+
+<div class="mb-3">
+    <label for="financialGoals" class="form-label">Financial Goals & Objectives *</label>
+    <textarea class="form-control" id="financialGoals" name="financialGoals" rows="4" maxlength="1000" required placeholder="Please describe your financial goals, objectives, and any specific concerns you have"></textarea>
+    <div class="form-text">Maximum 1000 characters - The more details you provide, the better we can help you</div>
+</div>
+
+<div class="mb-3">
+    <label for="currentInvestments" class="form-label">Current Investments (Optional)</label>
+    <textarea class="form-control" id="currentInvestments" name="currentInvestments" rows="3" maxlength="500" placeholder="List your current investments, insurance policies, debts, etc."></textarea>
+    <div class="form-text">This helps us provide personalized advice</div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label for="urgency" class="form-label">Consultation Urgency *</label>
+        <select class="form-select" id="urgency" name="urgency" required>
+            <option value="">Select Urgency</option>
+            <option value="immediate">Immediate (Within 1 week)</option>
+            <option value="normal">Normal (Within 2 weeks)</option>
+            <option value="flexible">Flexible (Anytime)</option>
+        </select>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label for="preferredTime" class="form-label">Preferred Time Slot</label>
+        <select class="form-select" id="preferredTime" name="preferredTime">
+            <option value="">Select Preferred Time</option>
+            <option value="morning">Morning (9 AM - 12 PM)</option>
+            <option value="afternoon">Afternoon (12 PM - 5 PM)</option>
+            <option value="evening">Evening (5 PM - 8 PM)</option>
+            <option value="weekend">Weekend</option>
+        </select>
+    </div>
+</div>
+
+<div class="card bg-light mb-4">
+    <div class="card-body">
+        <h6 class="card-title">
+            <i class="fas fa-chart-line me-2"></i>Advisory Service Details
+        </h6>
+        <div class="row text-center">
+            <div class="col-md-3">
+                <strong>Consultation Fee</strong>
+                <p class="mb-0 text-primary">₹500 - ₹2,000</p>
+            </div>
+            <div class="col-md-3">
+                <strong>Expert Advisors</strong>
+                <p class="mb-0 text-info">Certified CFPs</p>
+            </div>
+            <div class="col-md-3">
+                <strong>Follow-up Support</strong>
+                <p class="mb-0 text-warning">3 months</p>
+            </div>
+            <div class="col-md-3">
+                <strong>Report Delivery</strong>
+                <p class="mb-0 text-success">7-10 days</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-info mb-4">
+    <div class="card-body">
+        <h6 class="card-title text-info">
+            <i class="fas fa-info-circle me-2"></i>What You'll Receive
+        </h6>
+        <ul class="list-unstyled mb-0">
+            <li><i class="fas fa-check text-success me-2"></i>Personalized financial assessment report</li>
+            <li><i class="fas fa-check text-success me-2"></i>Customized investment recommendations</li>
+            <li><i class="fas fa-check text-success me-2"></i>Tax optimization strategies</li>
+            <li><i class="fas fa-check text-success me-2"></i>Risk management guidance</li>
+            <li><i class="fas fa-check text-success me-2"></i>Regular portfolio review sessions</li>
+        </ul>
+    </div>
+</div>

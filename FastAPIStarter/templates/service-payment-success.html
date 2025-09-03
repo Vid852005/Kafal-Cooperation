@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Payment Successful - Kafal Cooperative Society{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body p-5 text-center">
+                    <div class="mb-4">
+                        <i class="fas fa-check-circle text-success" style="font-size: 5rem;"></i>
+                    </div>
+                    <h2 class="text-success mb-3">Payment Successful!</h2>
+                    <p class="lead mb-4">Your service payment has been processed successfully. Your service is now active!</p>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6 offset-md-3">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6 class="card-title">Payment Details</h6>
+                                    <p class="mb-1"><strong>Payment Status:</strong> <span class="text-success">Completed</span></p>
+                                    <p class="mb-1"><strong>Date:</strong> {{ moment().format('DD MMM YYYY at HH:mm') }}</p>
+                                    <p class="mb-0"><strong>Reference:</strong> Generated after payment</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-3 justify-content-center">
+                        <a href="{{ url_for('member_dashboard') }}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                        </a>
+                        <a href="{{ url_for('services') }}" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-concierge-bell me-2"></i>View More Services
+                        </a>
+                    </div>
+
+                    <div class="alert alert-info mt-4">
+                        <i class="fas fa-info-circle me-2"></i>
+                        You will receive a confirmation notification and email shortly. You can track your service status from your dashboard.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
